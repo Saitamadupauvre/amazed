@@ -16,6 +16,7 @@ all_t *init_all(int argc, char **argv)
     result->state = NUMBER_ROBOT;
     result->nb_bots = -1;
     result->rooms = NULL;
+    result->tunnels = NULL;
     result->start = NULL;
     result->end = NULL;
     return result;

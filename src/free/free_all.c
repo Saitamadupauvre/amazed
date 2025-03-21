@@ -20,6 +20,19 @@ void free_neighbours(rooms_t *current)
     }
 }
 
+void free_tunnels(all_t *all)
+{
+    neighbours_t *current = all->tunnels;
+    neighbours_t *save;
+
+    for (; current != NULL;) {
+        free(current->name);
+        save = current->next;
+        free(current);
+        current = save;
+    }
+}
+
 void free_all(all_t *all)
 {
     rooms_t *current = all->rooms;
@@ -36,5 +49,6 @@ void free_all(all_t *all)
         free(current);
         current = save;
     }
+    free_tunnels(all);
     free(all);
 }

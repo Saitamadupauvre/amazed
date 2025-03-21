@@ -33,6 +33,7 @@ typedef struct all {
     rooms_t *rooms;
     char *start;
     char *end;
+    neighbours_t *tunnels;
 } all_t;
 
 typedef enum {

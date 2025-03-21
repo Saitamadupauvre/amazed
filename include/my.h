@@ -13,6 +13,9 @@
 
 int amazed(int argc, char **argv);
 
+//Display
+void display_all(all_t *all);
+
 //Parse
 bool fill_rooms(all_t *all, char **words);
 bool fill_number_robot(all_t *all, char **words);
@@ -34,6 +37,13 @@ int my_getnbr(char const *str);
 bool is_n_digit(int n, char *str);
 bool check_null(char **words, int n);
 char *my_strdup_with_index(char *str, int start, int end);
+
+//my_mini_printf
+void my_putstr(char *str, int fd);
+int my_put_nbr(int std, int nb);
+void my_putchar(int std, char c);
+int get_size_nbr(int nbr);
+int mini_printf(const char *format, ...);
 
 //Free
 void free_double_array(char **array);
