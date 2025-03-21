@@ -68,7 +68,7 @@ bool parse(all_t *all)
         find_command(all, line);
         words = my_str_to_word_array(line, " \t\n");
         if (words[0] == NULL) {
-            free(words);
+            free_double_array(words);
             continue;
         }
         change_to_tunnels_state(all, line);

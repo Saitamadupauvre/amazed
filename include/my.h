@@ -33,6 +33,7 @@ char *my_strcat(char *dest, char *src);
 int my_getnbr(char const *str);
 bool is_n_digit(int n, char *str);
 bool check_null(char **words, int n);
+char *my_strdup_with_index(char *str, int start, int end);
 
 //Free
 void free_double_array(char **array);
