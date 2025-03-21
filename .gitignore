@@ -1,0 +1,6 @@
+*.o
+*.gcno
+*.gcda
+amazed
+unit_tests
+*.txt

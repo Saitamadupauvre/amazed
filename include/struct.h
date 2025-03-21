@@ -1,0 +1,46 @@
+/*
+** EPITECH PROJECT, 2024
+** B-CPE-200-MPL-2-1-robotfactory-teddy.bertrand
+** File description:
+** struct.h
+*/
+
+#ifndef STRUCT_H
+    #define STRUCT_H
+
+typedef struct neighbours_s {
+    char *name;
+    struct neighbours_s *next;
+} neighbours_t;
+
+typedef struct rooms_s {
+    char *name;
+    int x;
+    int y;
+    neighbours_t *neighbours;
+    struct rooms_s *next;
+} rooms_t;
+
+typedef struct all {
+    //Parse
+    int argc;
+    char **argv;
+    int *current_i;
+    int state;
+
+    //Data
+    int nb_bots;
+    rooms_t *rooms;
+    char *start;
+    char *end;
+} all_t;
+
+typedef enum {
+    NUMBER_ROBOT = 0,
+    START,
+    END,
+    ROOMS,
+    TUNNELS,
+} stage_t;
+
+#endif
