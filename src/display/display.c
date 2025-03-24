@@ -7,7 +7,8 @@
 
 #include "my.h"
 
-void display_rooms(all_t *all, rooms_t *current) {
+void display_rooms(all_t *all, rooms_t *current)
+{
     if (current == NULL)
         return;
     display_rooms(all, current->next);

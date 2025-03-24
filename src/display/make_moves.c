@@ -9,5 +9,5 @@
 
 void make_moves(all_t *all)
 {
-    
+    return;
 }

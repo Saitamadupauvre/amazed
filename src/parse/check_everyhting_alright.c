@@ -26,8 +26,9 @@ bool is_everything_alright(all_t *all)
 {
     rooms_t *current = all->rooms;
 
-    if (all->start == NULL || all->end == NULL || all->nb_bots <= 0)
-        return false;
+    if (all->start == NULL || all->end == NULL || all->nb_bots <= 0 ||
+        all->tunnels == NULL)
+            return false;
     for (; current != NULL; current = current->next) {
         if (!is_room_unique(all, current))
             return false;

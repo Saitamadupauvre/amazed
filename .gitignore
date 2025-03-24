@@ -4,3 +4,4 @@
 amazed
 unit_tests
 *.txt
+.vscode*
