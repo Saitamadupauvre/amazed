@@ -28,6 +28,7 @@ void add_room_at_the_start(all_t *all, char **words)
     news->name = my_strdup(words[0]);
     news->x = my_getnbr(words[1]);
     news->y = my_getnbr(words[2]);
+    news->marked = false;
     news->next = all->rooms;
     all->rooms = news;
 }

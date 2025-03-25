@@ -13,10 +13,23 @@ typedef struct neighbours_s {
     struct neighbours_s *next;
 } neighbours_t;
 
+typedef struct good_path_list_s {
+    char *beginning;
+    char *end;
+    struct good_path_list_s *next;
+} good_path_list_t;
+
+typedef struct queue_s {
+    char *name;
+    struct queue_s *next;
+    struct queue_s *prev;
+} queue_t;
+
 typedef struct rooms_s {
     char *name;
     int x;
     int y;
+    bool marked;
     neighbours_t *neighbours;
     struct rooms_s *next;
 } rooms_t;
@@ -33,7 +46,12 @@ typedef struct all {
     rooms_t *rooms;
     char *start;
     char *end;
+    bool is_end;
     neighbours_t *tunnels;
+
+    //shortest path
+    good_path_list_t *path_list;
+    queue_t *queue;
 } all_t;
 
 typedef enum {

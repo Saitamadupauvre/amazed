@@ -22,6 +22,7 @@ bool fill_number_robot(all_t *all, char **words);
 bool fill_tunnels(all_t *all, char **words);
 bool parse(all_t *all);
 bool is_everything_alright(all_t *all);
+int shortest_path(all_t *all);
 
 //Init
 all_t *init_all(int argc, char **argv);
