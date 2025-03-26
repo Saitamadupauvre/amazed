@@ -1,4 +1,3 @@
-
 /*
 ** EPITECH PROJECT, 2025
 ** Amazed
@@ -10,8 +9,14 @@
 static queue_t *create_node(char *data)
 {
     queue_t *new_queue = malloc(sizeof(queue_t));
+    if (!new_queue)
+        return NULL;
 
-    new_queue->name = data;
+    new_queue->name = my_strdup(data);  // Use my_strdup to avoid memory issues
+    if (!new_queue->name) {
+        free(new_queue);
+        return NULL;
+    }
     new_queue->next = NULL;
     return new_queue;
 }
@@ -116,43 +121,74 @@ bool is_end(char *room, char *end)
     return false;
 }
 
+static void reset_marks(rooms_t *rooms)
+{
+    rooms_t *tmp = rooms;
+    while (tmp) {
+        tmp->marked = false;
+        tmp = tmp->next;
+    }
+}
+
 int shortest_path(all_t *all)
 {
-    rooms_t *rooms = all->rooms;
-    neighbours_t *current_neighbours = NULL;
-    good_path_list_t *good_list = all->path_list;
-    good_path_list_t *new_path = NULL;
-    queue_t *queue = all->queue;
-    queue_t *new_node = NULL;
-    bool end = false;
-    char *start = NULL;
-    int debug = 1;
+    if (!all || !all->rooms || !all->start || !all->end)
+        return -1;
 
-    queue = init_path_list(good_list, queue, all->start);
-    for (; queue != NULL && all->is_end == false; ) {
-        start = my_strdup(queue->name);
-        if (!is_marked(start, all)) {
-            current_neighbours = get_room(rooms, start);
-            marks_node(start, rooms);
-            queue = delete_first_node(queue, all);
-            for (; current_neighbours != NULL; ) {
-                if (!is_marked(current_neighbours->name, all)) {
-                    if (end == false) {
-                        new_node = create_node(current_neighbours->name);
+    reset_marks(all->rooms);  // Reset all marks before starting
+    
+    queue_t *queue = create_node(all->start);
+    if (!queue)
+        return -1;
+
+    good_path_list_t *good_list = NULL;
+    char *current = NULL;
+    
+    while (queue) {
+        current = queue->name;
+        
+        // If we found the end, break
+        if (my_strcmp(current, all->end) == 0) {
+            all->is_end = true;
+            break;
+        }
+
+        if (!is_marked(current, all)) {
+            marks_node(current, all->rooms);
+            neighbours_t *neighbors = get_room(all->rooms, current);
+
+            // Process all neighbors
+            while (neighbors) {
+                if (!is_marked(neighbors->name, all)) {
+                    // Add neighbor to queue
+                    queue_t *new_node = create_node(neighbors->name);
+                    if (new_node)
                         add_queue_at_the_end(new_node, &queue);
-                    }
-                    end = is_end(current_neighbours->name, all->end);
-                    new_path = create_node_path(start, current_neighbours->name);
-                    add_path_at_the_end(new_path, &good_list);
+
+                    // Record the path
+                    good_path_list_t *new_path = create_node_path(current, neighbors->name);
+                    if (new_path)
+                        add_path_at_the_end(new_path, &good_list);
                 }
-                current_neighbours = current_neighbours->next;
+                neighbors = neighbors->next;
             }
         }
-        free(start);
+
+        // Remove the processed node from queue
+        queue_t *temp = queue;
+        queue = queue->next;
+        temp->name = NULL;  // Don't free the name as it's used in paths
+        free(temp);
     }
-    for (; good_list != NULL; good_list = good_list->next) {
-        printf("%s:%s\n", good_list->beginning, good_list->end);
+
+    // Print the path
+    good_path_list_t *current_path = good_list;
+    printf("\nPath found:\n");
+    while (current_path != NULL) {
+        printf("%s -> %s\n", current_path->beginning, current_path->end);
+        current_path = current_path->next;
     }
+
     all->path_list = good_list;
-    return 0;
+    return (all->is_end) ? 0 : -1;
 }
