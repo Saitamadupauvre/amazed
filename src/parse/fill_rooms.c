@@ -29,6 +29,7 @@ void add_room_at_the_start(all_t *all, char **words)
     news->x = my_getnbr(words[1]);
     news->y = my_getnbr(words[2]);
     news->marked = false;
+    news->has_pass = false;
     news->next = all->rooms;
     all->rooms = news;
 }

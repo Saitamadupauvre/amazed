@@ -29,10 +29,15 @@ void display_tunnels(all_t *all, neighbours_t *tunnels)
 
 void display_all(all_t *all)
 {
-    mini_printf("#number_of_robots\n%d\n", all->nb_bots);
-    mini_printf("#rooms\n");
+    if (all->nb_bots != 0)
+        mini_printf("#number_of_robots\n%d\n", all->nb_bots);
+    if (all->rooms != NULL)
+        mini_printf("#rooms\n");
     display_rooms(all, all->rooms);
-    mini_printf("#tunnels\n");
+    if (all->tunnels != NULL)
+        mini_printf("#tunnels\n");
     display_tunnels(all, all->tunnels);
-    mini_printf("#moves\n");
+    if (all->path_list != NULL)
+        mini_printf("#moves\n");
+    make_moves(all);
 }

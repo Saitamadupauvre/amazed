@@ -16,6 +16,8 @@ typedef struct neighbours_s {
 typedef struct good_path_list_s {
     char *beginning;
     char *end;
+    bool marked;
+    bool is_call;
     struct good_path_list_s *next;
 } good_path_list_t;
 
@@ -30,9 +32,15 @@ typedef struct rooms_s {
     int x;
     int y;
     bool marked;
+    bool has_pass;
     neighbours_t *neighbours;
     struct rooms_s *next;
 } rooms_t;
+
+typedef struct all_good_path_s {
+    good_path_list_t *list;
+    struct all_good_path_s *next;
+} all_good_path_t;
 
 typedef struct all {
     //Parse

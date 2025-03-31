@@ -24,17 +24,6 @@ static void process_neighbors(char *current, all_t *all, queue_t **queue,
     }
 }
 
-void print_path(good_path_list_t *good_list)
-{
-    good_path_list_t *current_path = good_list;
-
-    printf("\nPath found:\n");
-    while (current_path) {
-        printf("%s -> %s\n", current_path->beginning, current_path->end);
-        current_path = current_path->next;
-    }
-}
-
 void shortest_path(all_t *all)
 {
     queue_t *queue = NULL;
@@ -55,6 +44,5 @@ void shortest_path(all_t *all)
         }
         queue = delete_first_node(queue, all);
     }
-    print_path(good_list);
     all->path_list = good_list;
 }

@@ -9,5 +9,7 @@
 
 void make_moves(all_t *all)
 {
+    all_good_path_t *list = get_all_list(all);
+
     return;
 }
