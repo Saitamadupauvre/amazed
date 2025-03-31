@@ -15,7 +15,6 @@ good_path_list_t *dup_good_path_list(good_path_list_t *current)
     news->end = current->end;
     news->next = NULL;
     return news;
-    
 }
 
 good_path_list_t *create_linked_path(good_path_list_t *current)
@@ -52,7 +51,7 @@ void add_list_at_the_end(all_t *all, good_path_list_t *current,
     list->next->next = NULL;
 }
 
-all_good_path_t *get_all_list(all_t *all) 
+all_good_path_t *get_all_list(all_t *all)
 {
     all_good_path_t *result = NULL;
     good_path_list_t *current = all->path_list;

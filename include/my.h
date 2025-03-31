@@ -75,6 +75,6 @@ void free_all(all_t *all);
 
 //Move
 void make_moves(all_t *all);
-all_good_path_t *get_all_list(all_t *all) ;
+all_good_path_t *get_all_list(all_t *all);
 
 #endif
