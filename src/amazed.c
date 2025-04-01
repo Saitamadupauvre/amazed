@@ -17,6 +17,8 @@ int amazed(int argc, char **argv)
         return 84;
     }
     shortest_path(all);
-    display_all(all);
+    if (!display_all(all)) {
+        return 84;
+    }
     return error;
 }

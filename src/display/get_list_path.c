@@ -11,8 +11,8 @@ good_path_list_t *dup_good_path_list(good_path_list_t *current)
 {
     good_path_list_t *news = malloc(sizeof(good_path_list_t));
 
-    news->beginning = current->beginning;
-    news->end = current->end;
+    news->beginning = my_strdup(current->beginning);
+    news->end = my_strdup(current->end);
     news->next = NULL;
     return news;
 }

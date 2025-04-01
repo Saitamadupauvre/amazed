@@ -60,6 +60,7 @@ typedef struct all {
     //shortest path
     good_path_list_t *path_list;
     queue_t *queue;
+    int min_size;
 } all_t;
 
 typedef enum {

@@ -7,9 +7,43 @@
 
 #include "my.h"
 
-void make_moves(all_t *all)
+void polish(all_t *all, all_good_path_t **list)
+{
+    all_good_path_t *current = (*list);
+
+    for (; current != NULL;) {
+        if (!check_list(all, current)) {
+            current = remove_list(list, current);
+            continue;
+        }
+        current = current->next;
+    }
+}
+
+int get_min_size(all_good_path_t *list)
+{
+    good_path_list_t *current = NULL;
+    int result = -1;
+    int current_int = 0;
+
+    for (; list != NULL; list = list->next) {
+        current = list->list;
+        current_int = 0;
+        for (; current != NULL; current = current->next)
+            current_int++;
+        if (result == -1 || current_int < result)
+            result = current_int;
+    }
+    return result;
+}
+
+bool make_moves(all_t *all)
 {
     all_good_path_t *list = get_all_list(all);
 
-    return;
+    all->min_size = get_min_size(list);
+    polish(all, &list);
+    if (list == NULL)
+        return false;
+    return true;
 }

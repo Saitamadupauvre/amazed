@@ -18,7 +18,7 @@
 
 int amazed(int argc, char **argv);
 // Display functions
-void display_all(all_t *all);
+bool display_all(all_t *all);
 
 // Parse functions
 bool fill_rooms(all_t *all, char **words);
@@ -72,9 +72,12 @@ int mini_printf(const char *format, ...);
 // Free functions
 void free_double_array(char **array);
 void free_all(all_t *all);
+all_good_path_t *remove_list(all_good_path_t **head,
+    all_good_path_t *to_delete);
 
 //Move
-void make_moves(all_t *all);
+bool make_moves(all_t *all);
+bool check_list(all_t *all, all_good_path_t *list);
 all_good_path_t *get_all_list(all_t *all);
 
 #endif

@@ -27,7 +27,7 @@ void display_tunnels(all_t *all, neighbours_t *tunnels)
     mini_printf("%s\n", tunnels->name);
 }
 
-void display_all(all_t *all)
+bool display_all(all_t *all)
 {
     if (all->nb_bots != 0)
         mini_printf("#number_of_robots\n%d\n", all->nb_bots);
@@ -39,5 +39,7 @@ void display_all(all_t *all)
     display_tunnels(all, all->tunnels);
     if (all->path_list != NULL)
         mini_printf("#moves\n");
-    make_moves(all);
+    if (!make_moves(all))
+        return false;
+    return true;
 }
