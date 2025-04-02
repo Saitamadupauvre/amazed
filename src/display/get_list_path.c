@@ -34,21 +34,15 @@ good_path_list_t *create_linked_path(good_path_list_t *current)
     return result;
 }
 
-void add_list_at_the_end(all_t *all, good_path_list_t *current,
+void add_list_at_the_start(all_t *all, good_path_list_t *current,
     all_good_path_t **result)
 {
-    all_good_path_t *list = (*result);
+    all_good_path_t *next = (*result);
+    all_good_path_t *new = malloc(sizeof(all_good_path_t));
 
-    if (list == NULL) {
-        (*result) = malloc(sizeof(all_good_path_t));
-        (*result)->list = create_linked_path(current);
-        (*result)->next = NULL;
-        return;
-    }
-    for (; list->next != NULL; list = list->next);
-    list->next = malloc(sizeof(all_good_path_t));
-    list->next->list = create_linked_path(current);
-    list->next->next = NULL;
+    new->list = create_linked_path(current);
+    new->next = next;
+    (*result) = new;
 }
 
 all_good_path_t *get_all_list(all_t *all)
@@ -58,7 +52,7 @@ all_good_path_t *get_all_list(all_t *all)
 
     for (; current != NULL; current = current->next) {
         if (my_strcmp(current->beginning, all->start) == 0) {
-            add_list_at_the_end(all, current, &result);
+            add_list_at_the_start(all, current, &result);
         }
     }
     return result;

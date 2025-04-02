@@ -37,13 +37,6 @@ int get_min_size(all_good_path_t *list)
     return result;
 }
 
-void print_path(good_path_list_t *current)
-{
-    for (; current != NULL; current = current->next) {
-        printf("%s-%s\n", current->beginning, current->end);
-    }
-}
-
 int get_nb_path(all_good_path_t *list)
 {
     int result = 0;
