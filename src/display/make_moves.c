@@ -37,6 +37,22 @@ int get_min_size(all_good_path_t *list)
     return result;
 }
 
+void print_path(good_path_list_t *current)
+{
+    for (; current != NULL; current = current->next) {
+        printf("%s-%s\n", current->beginning, current->end);
+    }
+}
+
+int get_nb_path(all_good_path_t *list)
+{
+    int result = 0;
+
+    for (; list != NULL; list = list->next)
+        result++;
+    return result;
+}
+
 bool make_moves(all_t *all)
 {
     all_good_path_t *list = get_all_list(all);
@@ -45,5 +61,8 @@ bool make_moves(all_t *all)
     polish(all, &list);
     if (list == NULL)
         return false;
+    all->nb_path = get_nb_path(list);
+    all->robots = init_robot(all, list);
+    move_all_bots(all);
     return true;
 }

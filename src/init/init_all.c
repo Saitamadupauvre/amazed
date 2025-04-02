@@ -21,5 +21,6 @@ all_t *init_all(int argc, char **argv)
     result->end = NULL;
     result->queue = NULL;
     result->path_list = NULL;
+    result->robots = NULL;
     return result;
 }

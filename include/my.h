@@ -17,6 +17,7 @@
     #include "struct.h"
 
 int amazed(int argc, char **argv);
+
 // Display functions
 bool display_all(all_t *all);
 
@@ -48,6 +49,7 @@ void reset_marks(rooms_t *rooms);
 void shortest_path(all_t *all);
 
 // Init functions
+robot_t *init_robot(all_t *all, all_good_path_t *list);
 all_t *init_all(int argc, char **argv);
 
 // Lib functions
@@ -78,6 +80,7 @@ all_good_path_t *remove_list(all_good_path_t **head,
 //Move
 bool make_moves(all_t *all);
 bool check_list(all_t *all, all_good_path_t *list);
+void move_all_bots(all_t *all);
 all_good_path_t *get_all_list(all_t *all);
 
 #endif

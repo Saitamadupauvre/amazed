@@ -14,10 +14,15 @@ typedef struct neighbours_s {
 } neighbours_t;
 
 typedef struct good_path_list_s {
+    //Data
     char *beginning;
     char *end;
+
+    //Bool
     bool marked;
     bool is_call;
+
+    //Next
     struct good_path_list_s *next;
 } good_path_list_t;
 
@@ -28,14 +33,25 @@ typedef struct queue_s {
 } queue_t;
 
 typedef struct rooms_s {
+    //Data
     char *name;
     int x;
     int y;
+
+    //Bool
     bool marked;
     bool has_pass;
+    bool is_occupy;
+
+    //Next
     neighbours_t *neighbours;
     struct rooms_s *next;
 } rooms_t;
+
+typedef struct {
+    good_path_list_t *list;
+    bool is_finish;
+} robot_t;
 
 typedef struct all_good_path_s {
     good_path_list_t *list;
@@ -60,7 +76,9 @@ typedef struct all {
     //shortest path
     good_path_list_t *path_list;
     queue_t *queue;
+    robot_t *robots;
     int min_size;
+    int nb_path;
 } all_t;
 
 typedef enum {
