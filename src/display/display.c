@@ -37,9 +37,9 @@ bool display_all(all_t *all)
     if (all->tunnels != NULL)
         mini_printf("#tunnels\n");
     display_tunnels(all, all->tunnels);
-    if (all->path_list != NULL)
-        mini_printf("#moves\n");
-    if (!make_moves(all))
-        return false;
+    if (all->error) {
+        if (!make_moves(all))
+            return false;
+    }
     return true;
 }

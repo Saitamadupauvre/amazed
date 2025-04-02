@@ -72,6 +72,7 @@ typedef struct all {
     char *end;
     bool is_end;
     neighbours_t *tunnels;
+    bool error;
 
     //shortest path
     good_path_list_t *path_list;

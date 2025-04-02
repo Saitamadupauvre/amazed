@@ -61,6 +61,7 @@ bool make_moves(all_t *all)
     polish(all, &list);
     if (list == NULL)
         return false;
+    mini_printf("#moves\n");
     all->nb_path = get_nb_path(list);
     all->robots = init_robot(all, list);
     move_all_bots(all);

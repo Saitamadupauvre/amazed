@@ -12,7 +12,9 @@ int amazed(int argc, char **argv)
     all_t *all = init_all(argc, argv);
     int error = 0;
 
-    if (!parse(all)) {
+    all->error = parse(all);
+    if (!all->error) {
+        display_all(all);
         free_all(all);
         return 84;
     }

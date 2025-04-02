@@ -69,10 +69,11 @@ bool fill_tunnels(all_t *all, char **words)
     if (words[1] != NULL || !has_dash(words[0]))
         return false;
     for (; words[0][i] != '-' && words[0][i] != '\0'; i++);
-    add_tunnels_name(all, words[0]);
     names[0] = my_strdup_with_index(words[0], 0, i - 1);
     names[1] = my_strdup_with_index(words[0], i + 1, my_strlen(words[0]));
     result = create_neighbours(all, names);
+    if (result)
+        add_tunnels_name(all, words[0]);
     free(names[0]);
     free(names[1]);
     return result;
