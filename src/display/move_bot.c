@@ -38,7 +38,7 @@ void try_move_bot(all_t *all, int i, bool *begin)
     if (is_occupy(all, all->robots[i].list->end))
         return;
     if (!(*begin))
-        mini_printf(", ");
+        mini_printf(" ");
     *begin = false;
     change_state(all, all->robots[i].list->beginning, false);
     change_state(all, all->robots[i].list->end, true);
