@@ -37,8 +37,7 @@ void add_room_at_the_start(all_t *all, char **words)
 
 bool fill_rooms(all_t *all, char **words)
 {
-    if ((all->state == END && all->start == NULL) ||
-        (all->state == END && all->end != NULL) ||
+    if ((all->state == END && all->end != NULL) ||
         (all->state == START && all->start != NULL))
             return false;
     if (!check_null(words, 3))

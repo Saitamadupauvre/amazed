@@ -27,7 +27,10 @@ typedef struct good_path_list_s {
 } good_path_list_t;
 
 typedef struct queue_s {
+    //data
     char *name;
+
+    //Next
     struct queue_s *next;
     struct queue_s *prev;
 } queue_t;

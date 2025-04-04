@@ -66,7 +66,8 @@ bool fill_tunnels(all_t *all, char **words)
     char *names[2];
     bool result = true;
 
-    if (words[1] != NULL || !has_dash(words[0]))
+    if (words[1] != NULL || !has_dash(words[0]) ||
+        all->start == NULL || all->end == NULL)
         return false;
     for (; words[0][i] != '-' && words[0][i] != '\0'; i++);
     names[0] = my_strdup_with_index(words[0], 0, i - 1);
