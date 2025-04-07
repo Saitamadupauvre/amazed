@@ -60,21 +60,31 @@ static void add_tunnels_name(all_t *all, char *str)
     all->tunnels = news;
 }
 
-bool fill_tunnels(all_t *all, char **words)
+static void remove_enter(char *str)
+{
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == '\n') {
+            str[i] = '\0';
+        }
+    }
+}
+
+bool fill_tunnels(all_t *all, char **words, char *line)
 {
     int i = 0;
     char *names[2];
     bool result = true;
 
-    if (words[1] != NULL || !has_dash(words[0]) ||
+    remove_enter(line);
+    if (words[1] != NULL || !has_dash(line) ||
         all->start == NULL || all->end == NULL)
         return false;
-    for (; words[0][i] != '-' && words[0][i] != '\0'; i++);
-    names[0] = my_strdup_with_index(words[0], 0, i - 1);
-    names[1] = my_strdup_with_index(words[0], i + 1, my_strlen(words[0]));
+    for (; line[i] != '-' && line[i] != '\0'; i++);
+    names[0] = my_strdup_with_index(line, 0, i - 1);
+    names[1] = my_strdup_with_index(line, i + 1, my_strlen(line));
     result = create_neighbours(all, names);
     if (result)
-        add_tunnels_name(all, words[0]);
+        add_tunnels_name(all, line);
     free(names[0]);
     free(names[1]);
     return result;

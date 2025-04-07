@@ -24,7 +24,7 @@ bool display_all(all_t *all);
 // Parse functions
 bool fill_rooms(all_t *all, char **words);
 bool fill_number_robot(all_t *all, char **words);
-bool fill_tunnels(all_t *all, char **words);
+bool fill_tunnels(all_t *all, char **words, char *line);
 bool parse(all_t *all);
 bool is_everything_alright(all_t *all);
 

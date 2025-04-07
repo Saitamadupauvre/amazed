@@ -34,7 +34,7 @@ bool display_all(all_t *all)
     if (all->rooms != NULL)
         mini_printf("#rooms\n");
     display_rooms(all, all->rooms);
-    if (all->tunnels != NULL)
+    if (all->show_tunnels && all->rooms != NULL)
         mini_printf("#tunnels\n");
     display_tunnels(all, all->tunnels);
     if (all->error) {
