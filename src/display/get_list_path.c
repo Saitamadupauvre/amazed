@@ -21,7 +21,6 @@ good_path_list_t *create_linked_path(good_path_list_t *current)
 {
     good_path_list_t *result = dup_good_path_list(current);
     good_path_list_t *current_result = result;
-    good_path_list_t *news = NULL;
     char *to_compare = current->end;
 
     for (; current != NULL; current = current->next) {
@@ -34,7 +33,7 @@ good_path_list_t *create_linked_path(good_path_list_t *current)
     return result;
 }
 
-void add_list_at_the_start(all_t *all, good_path_list_t *current,
+void add_list_at_the_start(good_path_list_t *current,
     all_good_path_t **result)
 {
     all_good_path_t *next = (*result);
@@ -52,7 +51,7 @@ all_good_path_t *get_all_list(all_t *all)
 
     for (; current != NULL; current = current->next) {
         if (my_strcmp(current->beginning, all->start) == 0) {
-            add_list_at_the_start(all, current, &result);
+            add_list_at_the_start(current, &result);
         }
     }
     return result;

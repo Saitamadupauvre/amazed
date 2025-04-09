@@ -42,7 +42,7 @@ void shortest_path(all_t *all)
             marks_node(current, all->rooms);
             process_neighbors(current, all, &queue, &good_list);
         }
-        queue = delete_first_node(queue, all);
+        queue = delete_first_node(queue);
     }
     all->path_list = good_list;
 }

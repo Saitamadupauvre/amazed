@@ -7,3 +7,4 @@ unit_tests
 .vscode*
 not_my_amazed
 *.sh
+*.pl

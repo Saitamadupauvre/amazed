@@ -34,7 +34,7 @@ void add_queue_at_the_end(queue_t *new_node, queue_t **head)
     current->next = new_node;
 }
 
-queue_t *delete_first_node(queue_t *queue, all_t *all)
+queue_t *delete_first_node(queue_t *queue)
 {
     queue_t *new_queue;
 

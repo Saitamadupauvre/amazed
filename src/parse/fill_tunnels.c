@@ -41,8 +41,6 @@ bool create_neighbours(all_t *all, char **names)
 {
     rooms_t *current = all->rooms;
 
-    if (my_strcmp(names[0], names[1]) == 0)
-        return false;
     for (; current != NULL; current = current->next) {
         if (my_strcmp(current->name, names[0]) == 0) {
             return add_neighbours(all, current, names[1]);
@@ -69,6 +67,17 @@ static void remove_enter(char *str)
     }
 }
 
+static void fill_reverse(all_t *all, char **names, bool result)
+{
+    char *reverse[2];
+
+    if (result) {
+        reverse[0] = names[1];
+        reverse[1] = names[0];
+        create_neighbours(all, reverse);
+    }
+}
+
 bool fill_tunnels(all_t *all, char **words, char *line)
 {
     int i = 0;
@@ -78,13 +87,14 @@ bool fill_tunnels(all_t *all, char **words, char *line)
     remove_enter(line);
     if (words[1] != NULL || !has_dash(line) ||
         all->start == NULL || all->end == NULL)
-        return false;
+            return false;
     for (; line[i] != '-' && line[i] != '\0'; i++);
     names[0] = my_strdup_with_index(line, 0, i - 1);
     names[1] = my_strdup_with_index(line, i + 1, my_strlen(line));
     result = create_neighbours(all, names);
     if (result)
         add_tunnels_name(all, line);
+    fill_reverse(all, names, result);
     free(names[0]);
     free(names[1]);
     return result;

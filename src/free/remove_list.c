@@ -41,4 +41,5 @@ all_good_path_t *remove_list(all_good_path_t **head,
             return current->next;
         }
     }
+    return NULL;
 }

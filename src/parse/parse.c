@@ -68,7 +68,7 @@ static int my_get_line(char **line)
     size_t nread;
 
     nread = getline(line, &nread, stdin);
-    if (nread == -1)
+    if (nread == (size_t)(-1))
         return -1;
     return 0;
 }

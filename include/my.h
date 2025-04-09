@@ -31,7 +31,7 @@ bool is_everything_alright(all_t *all);
 // Queue functions
 queue_t *create_node(char *data);
 void add_queue_at_the_end(queue_t *new_node, queue_t **head);
-queue_t *delete_first_node(queue_t *queue, all_t *all);
+queue_t *delete_first_node(queue_t *queue);
 bool is_end(char *room, char *end);
 
 // Path functions
